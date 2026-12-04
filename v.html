@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your GlamBot Video</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#111013;color:#f5f2ee;font:16px/1.5 Outfit,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+h1{font-size:28px;margin:4px 0 16px;font-weight:800;text-align:center}
+video{width:100%;max-width:480px;border-radius:18px;background:#000}
+.acts{display:grid;gap:10px;width:100%;max-width:480px;margin-top:16px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:#ff4d6d;color:#fff;font-weight:600;text-decoration:none;font-size:18px}
+p{color:#a19ba6;font-size:14px;text-align:center;max-width:420px}
+</style>
+</head>
+<body>
+<h1>Your GlamBot moment</h1>
+<video id="v" playsinline controls loop autoplay muted></video>
+<div class="acts">
+  <a class="btn" id="dl" href="#">Save video</a>
+</div>
+<p id="tip">On iPhone: tap Save video, then the share icon, then Save Video to keep it in Photos.</p>
+<script>
+{
+const id = new URLSearchParams(location.search).get("id") || "";
+const v = document.getElementById("v");
+if (!/^[a-z0-9]{6,32}$/.test(id)) { document.getElementById("tip").textContent = "This link looks incomplete."; }
+else {
+  v.src = "/api/clip?id=" + id;
+  document.getElementById("dl").href = "/api/clip?id=" + id + "&dl=1";
+}
+}
+</script>
+</body>
+</html>
